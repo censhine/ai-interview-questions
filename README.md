@@ -21,15 +21,23 @@
 ```
 ai-interview-questions/
 ├── src/
-│   ├── components/        # 组件目录
-│   ├── data/              # 面试数据
+│   ├── components/            # 组件目录
+│   │   ├── App.vue            # 根组件（状态管理）
+│   │   ├── Header.vue         # 顶部导航栏
+│   │   ├── CategoryBar.vue    # 分类标签栏
+│   │   ├── ChatContainer.vue  # 聊天容器
+│   │   ├── WelcomeMessage.vue # 欢迎消息组件
+│   │   ├── QuestionItem.vue   # 题目项组件
+│   │   ├── AnswerItem.vue     # 答案项组件
+│   │   └── StatsDrawer.vue    # 统计面板抽屉
+│   ├── data/                  # 面试数据
 │   │   └── interview-questions.js
-│   ├── plugins/           # 插件配置
-│   │   └── antd.js        # Ant Design Vue 按需注册
-│   ├── App.vue            # 根组件
-│   └── main.js            # 入口文件
+│   ├── plugins/               # 插件配置
+│   │   └── antd.js            # Ant Design Vue 按需注册
+│   ├── main.js                # 入口文件
+│   └── style.css              # 全局样式
 ├── index.html
-├── vite.config.js         # Vite 配置
+├── vite.config.js             # Vite 配置
 └── package.json
 ```
 
@@ -38,9 +46,22 @@ ai-interview-questions/
 | 命令 | 说明 |
 |------|------|
 | `npm install` | 安装依赖 |
-| `npm run dev` | 启动开发服务器 |
+| `npm run dev` | 启动开发服务器（http://localhost:5173） |
 | `npm run build` | 构建生产版本 |
 | `npm run preview` | 预览生产版本 |
+
+## 组件架构
+
+应用采用 Vue 3 Composition API + 组件拆分架构：
+
+- **App.vue** - 根组件，负责状态管理和数据流
+- **Header.vue** - 顶部导航栏，包含 Logo 和进度按钮
+- **CategoryBar.vue** - 分类筛选标签栏
+- **ChatContainer.vue** - 聊天主容器，管理题目展开/收起状态
+- **WelcomeMessage.vue** - 欢迎提示信息
+- **QuestionItem.vue** - 题目气泡组件（用户侧）
+- **AnswerItem.vue** - 答案展示组件（AI侧），包含关键点、对比表格、架构图等
+- **StatsDrawer.vue** - 学习进度统计面板
 
 ## 构建优化
 
